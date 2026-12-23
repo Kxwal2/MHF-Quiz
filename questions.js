@@ -103,7 +103,7 @@ const QUESTIONS = [
 [2, "Which monster is not a Brute Wyvern?", ["Uragaan", "Brachydios", "Abiorugu", "Dyuragaua"], 3],
 [2, "Which of these is a Fosta?", ["Dares", "Tares", "Thales", "Dales"], 2],
 [2, "Which of these three ingredients is not needed to craft “Mega Nutrients”?", ["Godbug", "Energy Drink", "Blue Mushroom", "Honey"], 1],
-[2, "Which is the non-existent combo element?", ["Crimson Demon", "Black Flame", "Holy Glow", "Thunder Extreme"], 2],
+[2, "Which is the non-existent combo element?", ["Crimson Demon", "Black Flame", "Holy Glow", "Thunder"], 2],
 [2, "Which item does not exist?", ["Gu-ku's Tears", "Gu-ku's Junk", "Gu-ku's Memories", "Gu-ku's Toys"], 3],
 [2, "How does Bassi laugh from the Diva Stories?", ["Gahahaha!", "Nyuhihi!", "Nyohohyui!", "Hyah-hyah!"], 1],
 [2, "Which monster was not added in the G1 Update?", ["Hyujikiki", "Pokaradon", "Falnoc", "Vorsphyroa"], 3],
