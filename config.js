@@ -13,3 +13,6 @@ const TOTAL = 10;
 
 // Correct answers needed to pass. 0 = no pass or fail, just a score.
 const PASS_MARK = 0;
+
+// Seconds to answer each question. 0 = no timer.
+const SECONDS = 15;

@@ -28,6 +28,11 @@ main{position:relative;width:min(760px,100% - 32px);margin:-34px auto 48px;backg
 #pips .now{background:#ffd9a0}#pips .y{background:var(--ok)}#pips .n{background:#ff4b55}
 h2{margin:0 0 18px;font-size:clamp(21px,3.6vw,27px);line-height:1.25;outline:0;overflow-wrap:anywhere}
 h2:focus-visible{outline:0}
+#clock{display:flex;align-items:center;gap:12px;margin:-8px 0 16px;color:#ffd9a0}
+#clock div{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+#sand{display:block;height:100%;width:100%;background:#ffd9a0}
+#secs{min-width:2ch;text-align:right;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+#clock.low{color:#ff8a8f}#clock.low i{background:#ff4b55}
 #opts{display:grid;gap:10px}
 #opts button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px 8px 10px;text-align:left;background:none;border:2px solid var(--line);border-radius:6px;font-weight:600}
 #opts b{display:grid;place-items:center;height:34px;border-radius:4px;background:var(--deep);color:#fff}
@@ -58,6 +63,7 @@ input{width:100%;min-height:52px;padding:0 14px;font:inherit;color:inherit;backg
 <section id="play" hidden>
 <div id="bar"><span id="count"></span><span id="round"></span></div>
 <div id="pips" aria-hidden="true"></div>
+<div id="clock" aria-hidden="true"><div><i id="sand"></i></div><b id="secs"></b></div>
 <h2 id="q" tabindex="-1"></h2>
 <div id="opts"></div>
 <div id="foot"><p id="say" role="status"></p><button class="go" id="next" hidden>Next question</button></div>

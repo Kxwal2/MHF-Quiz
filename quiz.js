@@ -4,6 +4,29 @@ const $ = id => document.getElementById(id);
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
+// Works with an older config.js that has no SECONDS line.
+const LIMIT = typeof SECONDS === 'number' ? SECONDS : 15;
+const OUT = -1;               // recorded as the pick when time runs out
+let ticking = 0;
+
+// Count down on the current question. It uses the clock, not a count of ticks,
+// so switching tabs doesn't pause it.
+function startClock() {
+  clearInterval(ticking);
+  $('clock').hidden = !(LIMIT > 0);
+  if (!(LIMIT > 0)) return;
+  const end = performance.now() + LIMIT * 1000;
+  const tick = () => {
+    const left = Math.max(0, end - performance.now()) / 1000;
+    $('sand').style.width = `${left / LIMIT * 100}%`;
+    $('secs').textContent = Math.ceil(left);
+    $('clock').className = left <= 2 ? 'low' : '';
+    if (left <= 0) choose(OUT);
+  };
+  tick();
+  ticking = setInterval(tick, 50);
+}
+
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
 // A random ID kept in this browser, so two people with the same name still
@@ -65,12 +88,13 @@ function show() {
     } else b.onclick = () => choose(n);
     return b;
   }));
-  $('say').textContent = !answered ? '' : right(S.at) ? 'Correct!' : `The answer is ${'ABCD'[ok]}, ${opts[ok]}`;
+  $('say').textContent = !answered ? '' : right(S.at) ? 'Correct!' : `${pick === OUT ? 'Time\'s up! ' : ''}The answer is ${'ABCD'[ok]}, ${opts[ok]}`;
   $('next').hidden = !answered;
   $('next').textContent = S.at === S.ids.length - 1 ? 'See your score' : 'Next question';
   (answered ? $('next') : $('q')).focus({preventScroll: !answered});
+  if (!answered) startClock();
 }
-function choose(n) { if (S.picks.length === S.at) { S.picks.push(n); show(); } }
+function choose(n) { if (S.picks.length === S.at) { clearInterval(ticking); S.picks.push(n); show(); } }
 
 function finish() {
   const total = S.ids.length, wrong = S.ids.map((_, n) => n).filter(n => !right(n)), score = total - wrong.length;
@@ -80,14 +104,14 @@ function finish() {
   $('missed').hidden = !wrong.length;
   $('miss').replaceChildren(...wrong.map(n => {
     const [, text, o, ok] = QUESTIONS[S.ids[n]], li = document.createElement('li'), a = document.createElement('strong'), y = document.createElement('span');
-    a.textContent = o[ok]; y.textContent = `You picked ${o[S.picks[n]]}`;
+    a.textContent = o[ok]; y.textContent = S.picks[n] === OUT ? 'You ran out of time' : `You picked ${o[S.picks[n]]}`;
     li.append(text, document.createElement('br'), a, y); return li;
   }));
   scrollTo(0, 0); $('done').focus({preventScroll: true});
   save({
     game: S.game, player, name: $('name').value.trim(), score, total,
     result: PASS_MARK > 0 ? (score >= PASS_MARK ? 'Pass' : 'Fail') : '',
-    answers: S.ids.map((id, n) => ({id: LABELS[id], question: QUESTIONS[id][1], picked: QUESTIONS[id][2][S.picks[n]], correct: QUESTIONS[id][2][QUESTIONS[id][3]], right: right(n)}))
+    answers: S.ids.map((id, n) => ({id: LABELS[id], question: QUESTIONS[id][1], picked: S.picks[n] === OUT ? 'Out of time' : QUESTIONS[id][2][S.picks[n]], correct: QUESTIONS[id][2][QUESTIONS[id][3]], right: right(n)}))
   });
 }
 
