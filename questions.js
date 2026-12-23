@@ -97,7 +97,7 @@ const QUESTIONS = [
 [2, "The cat with a straw hat in My Garden: how many whiskers does it have?", ["2", "4", "6", "8"], 2],
 [2, "How many blacksmiths are forging in the background with hammers in the smithy?", ["None", "2", "3", "4"], 2],
 [2, "What is the signature element of Vorsphyroa?", ["Okiko", "Burning Zero", "Blaze", "Dark"], 0],
-[2, "Which of these monsters have a Zenith?", ["Giaorugu", "Zenaserisu", "Rathalos", "Hyujikiki"], 1],
+[2, "Which of these monsters does not have a Zenith?", ["Giaorugu", "Zenaserisu", "Rathalos", "Hyujikiki"], 1],
 [2, "Which cannot be crafted using “Shiten Key”?", ["Shiten [Hammer]", "Shiten [DB]", "Shiten [High]", "Shiten [HBG]"], 1],
 [2, "When on a quest with Leila and Chloe, what will Chloe lose that Leila finds for her?", ["Potions", "Phials", "Books", "Bombs"], 1],
 [2, "Which monster is not a Brute Wyvern?", ["Uragaan", "Brachydios", "Abiorugu", "Dyuragaua"], 3],
